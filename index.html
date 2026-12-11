@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffd6e7, #ffb6c9, #ffe4ec);
+}
+
+.card {
+    background: rgba(255,255,255,0.85);
+    padding: 35px 25px;
+    border-radius: 25px;
+    text-align: center;
+    width: 90%;
+    max-width: 380px;
+    box-shadow: 0 10px 40px #ff779b55;
+}
+
+h1 {
+    color: #ff3977;
+}
+
+p {
+    color: #87435a;
+    font-size: 18px;
+}
+
+.buttons {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+button {
+    padding: 13px 28px;
+    border: none;
+    border-radius: 30px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#yes {
+    background: #ff4381;
+    color: white;
+}
+
+#no {
+    background: #eee;
+    color: #555;
+    position: relative;
+}
+
+#message {
+    display: none;
+    color: #ff3977;
+    font-size: 20px;
+    margin-top: 25px;
+    line-height: 1.6;
+    animation: appear 1s ease;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    animation: float 5s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: scale(.5); }
+    to { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Hey, My Leenu ❤️</h1>
+    <p>Do you love me? 🥺💕</p>
+
+    <div class="buttons">
+        <button id="yes" onclick="sayYes()">YES ❤️</button>
+        <button id="no" onmouseover="runAway()" onclick="runAway()">NO 🙈</button>
+    </div>
+
+    <div id="message">
+        I knew it Leenuuu! 🥹❤️<br><br>
+        You have no idea how special you are to me.<br>
+        Every little moment with you makes my world brighter.<br><br>
+        If I could choose again,<br>
+        I'd still choose you. Every single time. 💗<br><br>
+        Forever my favorite person. 🌷
+    </div>
+</div>
+
+<script>
+function sayYes() {
+    document.querySelector(".buttons").style.display = "none";
+    document.querySelector("p").style.display = "none";
+    document.getElementById("message").style.display = "block";
+
+    for (let i = 0; i < 30; i++) {
+        setTimeout(createHeart, i * 100);
+    }
+}
+
+function runAway() {
+    const no = document.getElementById("no");
+
+    no.style.position = "fixed";
+
+    const maxX = window.innerWidth - no.offsetWidth - 20;
+    const maxY = window.innerHeight - no.offsetHeight - 20;
+
+    no.style.left = Math.random() * maxX + "px";
+    no.style.top = Math.random() * maxY + "px";
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (20 + Math.random() * 30) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+}
+</script>
+
+</body>
+</html>
